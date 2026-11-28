@@ -57,17 +57,17 @@ def material(name, color, metallic=0.0, rough=0.5, emit=0.0):
     return m
 
 
-M_PAINT = material("M_Paint_GreyGreen", (0.075, 0.095, 0.08), metallic=0.25, rough=0.55)
-M_PANEL = material("M_Paint_GreyGreen_Panel", (0.10, 0.125, 0.105), metallic=0.25, rough=0.5)
+M_PAINT = material("M_Paint_GreyGreen", (0.045, 0.06, 0.05), metallic=0.1, rough=0.6)
+M_PANEL = material("M_Paint_GreyGreen_Panel", (0.06, 0.078, 0.065), metallic=0.1, rough=0.55)
 M_PLINTH = material("M_Paint_Plinth", (0.02, 0.025, 0.022), rough=0.7)
 M_BAKELITE = material("M_Bakelite_Black", (0.01, 0.01, 0.01), rough=0.3)
 M_CHROME = material("M_Chrome", (0.8, 0.8, 0.8), metallic=1.0, rough=0.2)
 M_ALU = material("M_Aluminium_Brushed", (0.7, 0.7, 0.68), metallic=1.0, rough=0.35)
 M_WHITE = material("M_Enamel_White", (0.85, 0.83, 0.78), rough=0.35)
 M_INK = material("M_Ink_Black", (0.015, 0.015, 0.015), rough=0.6)
-M_LAMP_OFF = material("M_Lamp_Glass_Off", (0.22, 0.17, 0.09), rough=0.15)
+M_LAMP_OFF = material("M_Lamp_Glass_Off", (0.06, 0.045, 0.025), rough=0.15)
 M_LAMP_ON = material("M_Lamp_Glass_On", (1.0, 0.6, 0.18), rough=0.15, emit=6.0)
-M_RESP_OFF = material("M_Response_Glass_Off", (0.18, 0.05, 0.03), rough=0.15)
+M_RESP_OFF = material("M_Response_Glass_Off", (0.06, 0.015, 0.01), rough=0.15)
 M_RESP_ON = material("M_Response_Glass_On", (1.0, 0.22, 0.06), rough=0.15, emit=10.0)
 M_FLOOR = material("M_Floor", (0.22, 0.22, 0.21), rough=0.8)
 M_CORDS = [material(f"M_Cord_{n}", c, rough=0.45) for n, c in [
@@ -396,9 +396,9 @@ def aim(obj, target):
     obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
 
 
-for lname, loc, energy, size in (("Key", (-2.6, -3.6, 3.6), 1100, 3.0),
-                                 ("Fill", (3.2, -3.0, 2.2), 350, 3.0),
-                                 ("Top", (0, -1.0, 4.0), 250, 4.0)):
+for lname, loc, energy, size in (("Key", (-2.6, -3.6, 3.6), 450, 3.0),
+                                 ("Fill", (3.2, -3.0, 2.2), 140, 3.0),
+                                 ("Top", (0, -1.0, 4.0), 100, 4.0)):
     ld = bpy.data.lights.new(lname, "AREA")
     ld.energy, ld.size = energy, size
     lo = place(lname, ld, loc)
