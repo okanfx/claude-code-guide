@@ -1,0 +1,45 @@
+{
+  "ClassName": "Part",
+  "Properties": {
+    "Anchored": true,
+    "Size": [
+      360,
+      2,
+      300
+    ],
+    "CFrame": {
+      "CFrame": {
+        "position": [
+          0,
+          -1,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "Color": [
+      0.93,
+      0.84,
+      0.62
+    ],
+    "Material": "Sand",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+  }
+}

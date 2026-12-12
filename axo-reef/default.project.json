@@ -1,0 +1,40 @@
+{
+  "name": "AxoReef",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": { "$path": "src/shared" }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Server": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Client": { "$path": "src/client" }
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": { "ScreenOrientation": "Portrait" }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "ClockTime": 13,
+        "Ambient": [0.35, 0.45, 0.55],
+        "OutdoorAmbient": [0.45, 0.6, 0.7],
+        "FogColor": [0.35, 0.65, 0.8],
+        "FogStart": 150,
+        "FogEnd": 600
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "AxoReef": { "$path": "world/AxoReef" }
+    }
+  }
+}

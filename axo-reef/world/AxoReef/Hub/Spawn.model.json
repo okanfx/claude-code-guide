@@ -1,0 +1,47 @@
+{
+  "ClassName": "SpawnLocation",
+  "Properties": {
+    "Anchored": true,
+    "Size": [
+      12,
+      1,
+      12
+    ],
+    "CFrame": {
+      "CFrame": {
+        "position": [
+          0,
+          0.5,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "Color": [
+      1,
+      0.6,
+      0.75
+    ],
+    "Material": "SmoothPlastic",
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "Duration": 0,
+    "Neutral": true
+  }
+}

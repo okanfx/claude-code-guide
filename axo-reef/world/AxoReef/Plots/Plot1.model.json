@@ -1,0 +1,51 @@
+{
+  "ClassName": "Model",
+  "Children": [
+    {
+      "Name": "Base",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          56,
+          1,
+          56
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              -70,
+              0.5,
+              -70
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.55,
+          0.85,
+          0.8
+        ],
+        "Material": "Grass",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    }
+  ]
+}
