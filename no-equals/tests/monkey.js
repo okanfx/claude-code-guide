@@ -17,7 +17,7 @@ const { chromium } = require('playwright'), path = require('path');
           const all = [...document.querySelectorAll('#stage button')].filter(e => e.id !== 'sound' && e.id !== 'leave' && !e.dataset.go);
           const lit = document.querySelector('[data-k].lit');
           (lit && Math.random() < .55 ? lit : all[Math.random() * all.length | 0]).click(); n++;
-          await zz(S.phase === 'watch' ? 60 : 1);
+          await zz(S.phase === 'watch' ? 80 : 1);
           if (vals(99).some(v => /NaN|undefined|Infinity/.test(v))) return { bad: vals(99), drill: S.drill };
           seen.add((S.free ? 'free' : S.drill) + ':' + S.phase + (S.hold ? ':held' : ''));
         }

@@ -194,7 +194,7 @@ function lights() {
 const tell = (...m) => { S.msg = m; draw(); };
 async function press(k) {
   if (S.busy) { S.fast = true; return; }
-  if (S.phase === 'watch') return;
+  if (S.phase === 'watch') return k === 'enter' ? proceed() : tell(S.msg[0], 'CONTINUE WHEN READY.');
   if (S.phase === 'done') return tell('NEXT DRILL, WHEN', 'YOU ARE READY.');
   tone(2100, .012, .03, 'square');
   S.msg = [];
@@ -296,14 +296,19 @@ function answer(k) {
   else S.msg = ['A NUMBER,', 'THEN ENTER.'];
   draw();
 }
-async function release(guess) {
+function release(guess) {
   const h = S.hold, right = h.type === 'key' ? guess === h.truth() : guess === 0;
-  S.hold = null; h.el.classList.remove('held');
+  S.hold = null; S.judged = { h, at: Date.now() };                              // the key stays down until Continue
   save.asked++; if (right) save.called++; keep();
   S.verdict = right ? 'As you said.' : h.type === 'key' ? `You said ${fmt(guess)}. ${h.why(guess) || ''}`.trim() : h.options[guess].why;
-  S.msg = [right ? 'YES.' : 'NO. WATCH.']; S.phase = 'watch'; renderStrip(); draw();
-  await wait(700);
-  S.phase = 'ask';
+  S.msg = [right ? 'YES.' : 'NO.', 'CONTINUE WHEN READY.']; S.phase = 'watch'; renderStrip(); draw();
+}
+// The verdict waits for the visitor. The short guard stops a double tap from skipping it.
+async function proceed() {
+  if (Date.now() - S.judged.at < 500) return;
+  const { h } = S.judged;
+  h.el.classList.remove('held'); $('continue')?.parentNode.remove();
+  S.phase = 'ask'; S.msg = [];
   if (h.act === 'enter') after(await commit()); else await exec([{ t: 'cmd', n: VERB[h.act] }], h.act);
 }
 // What the verbs really leave: used for the truth and for the wrong answers alike.
@@ -447,7 +452,7 @@ function renderStrip() {
   let html;
   if (S.free) html = `<h2>The machine is yours.</h2><p>${save.asked ? `You called ${save.called} of ${save.asked}. ` : ''}Every key works, and both programs are here. Or take a drill again:</p><div class="jump">${DRILLS.map((d, i) => `<button data-go="${i}" aria-label="Drill ${i + 1}: ${d.name}">${i + 1}</button>`).join('')}</div><div class="row">${cards}</div>`;
   else if (h) html = `<h2>${h.q}</h2>` + (h.type === 'key' ? `<p>${h.p}</p>` : `<div class="picks">${h.order.map(i => `<button data-pick="${i}">${picture(h.options[i].stack)}</button>`).join('')}</div>`);
-  else if (S.phase === 'watch') html = `<h2>${S.verdict}</h2>`;
+  else if (S.phase === 'watch') html = `<h2>${S.verdict}</h2><p>The key is still held. When you\'re ready, I\'ll let it go and you can watch what it does.</p><div class="row"><button class="go" id="continue">Continue</button></div>`;
   else if (S.phase === 'done') html = `<h2>${S.note[0]}</h2><p>${S.verdict ? `<span class="say">${S.verdict}</span> ` : ''}${S.note[1]}</p><div class="row"><button class="go" id="next">${S.drill === DRILLS.length - 1 ? 'End of class' : 'Next drill'}</button></div>`;
   else html = `<h2>${D.ask[0]}</h2><p class="${S.say ? 'say' : ''}">${S.say || D.ask[1]}</p><div class="row">${cards}${D.guided || S.guide ? '' : '<button class="quiet" id="show">Show me</button>'}<button class="quiet" id="reset">Reset</button></div>`;
   if ($('strip').innerHTML !== html) $('strip').innerHTML = html;
@@ -499,8 +504,10 @@ $('stage').addEventListener('click', e => {
   const d = b.dataset;
   if (d.k) return void press(d.k);
   if (b.id === 'sound') { save.sound = !save.sound; keep(); setSound(); chime(); return; }
-  if (S.busy || S.phase === 'watch') return;
+  if (S.busy) return;
   if (b.id === 'leave') return dismiss(true);
+  if (b.id === 'continue') return void proceed();
+  if (S.phase === 'watch') return;
   if (d.pick) return void release(Number(d.pick));
   if (d.go) return start(Number(d.go));
   if (d.card) { S.line = EMPTY; S.msg = []; vm.stack = [...vm.stack, R.entry(vm, R.parse(CARD[d.card])[0])]; mark(''); chime(); return after({ act: 'card' }); }

@@ -34,9 +34,17 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', 
   const settle = () => p.waitForFunction(() => !__test.S.busy && __test.S.phase !== 'watch');
   const expect = async (want, where) => { await settle(); const s = await p.evaluate(() => __test.vals(99)); if (JSON.stringify(s) !== JSON.stringify(want)) bad.push([where, 'got', s, 'wanted', want]); };
   const done = async where => { await settle(); if (await p.evaluate(() => __test.S.phase) !== 'done') bad.push([where, 'not finished']); await audit(where + ' done'); };
+  // The verdict must stay until it is dismissed, and a double tap must not skip it.
+  let judged = 0;
+  const go = async () => {
+    const read = () => p.evaluate(() => [__test.S.phase, document.querySelector('#strip h2').textContent, !!document.querySelector('.held')].join('|'));
+    const was = await read(); await p.tap('#continue'); await p.waitForTimeout(judged++ ? 700 : 4000);
+    if (!was.startsWith('watch|') || !was.endsWith('true') || await read() !== was) bad.push(['verdict', was, await read()]);
+    await audit('verdict ' + judged); await p.tap('#continue'); await p.waitForTimeout(100);
+  };
   const next = async () => { await p.tap('#next'); await p.waitForTimeout(200); };
-  const pick = async i => { await p.tap(`[data-pick="${i}"]`); await p.waitForTimeout(100); };
-  const answer = async (...ks) => { for (const k of [...ks, 'enter']) await p.tap(`[data-k="${k}"]`); await p.waitForTimeout(100); };
+  const pick = async i => { await p.tap(`[data-pick="${i}"]`); await go(); };
+  const answer = async (...ks) => { for (const k of [...ks, 'enter']) await p.tap(`[data-k="${k}"]`); await go(); };
   const lit = () => p.evaluate(() => document.querySelector('[data-k].lit')?.dataset.k);
 
   await audit('open');

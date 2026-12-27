@@ -17,6 +17,7 @@ node tests/monkey.js               # random presses, looking for errors
 ```
 
 Where it departs from a real 48, on purpose: some keys are held until you predict; ⌫ inside « » removes a
-whole word; the line trace is an addition; arithmetic is binary floating point rounded to 12 digits; letters
+whole word; the line trace is an addition; arithmetic is binary floating point rounded to 12 digits, and stops
+with Overflow near 1E308 where the 48 carries on to 1E499; letters
 exist only inside programs; symbolic results are not modelled. The page needs Google Fonts for Archivo and
 falls back to Helvetica or Arial without it.

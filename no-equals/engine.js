@@ -14,7 +14,10 @@
 
   // The 48 works to 12 significant digits; round every result the same way.
   const round12 = v => Number(v.toPrecision(12));
-  const num = v => ({ t: 'num', v: round12(v) || 0 });
+  const num = (v, op = null) => {
+    if (!Number.isFinite(v)) throw new RplError(op, 'Overflow');
+    return { t: 'num', v: round12(v) || 0 };
+  };
 
   // Standard display: 7   -6   .25   .333333333333   1.E12
   function formatNumber(v) {
@@ -130,7 +133,7 @@
           if (x.o.t === 'name' || y.o.t === 'name') throw new RplError(op, 'Names stay names');
           if (x.o.t !== 'num' || y.o.t !== 'num') throw new RplError(op, BAD_TYPE);
           const r = ARITH[op](x.o.v, y.o.v);
-          vm.stack = [...s.slice(0, -2), entry(vm, num(r), [x.id, y.id])];
+          vm.stack = [...s.slice(0, -2), entry(vm, num(r, op), [x.id, y.id])];
         }
       }
       yield { op, stack: vm.stack, locals };

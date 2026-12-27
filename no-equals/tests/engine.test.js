@@ -50,6 +50,12 @@ test('refusals leave the stack alone', () => {
   assert.throws(() => R.trial([4], P.square + ' +'), { message: 'Bad Argument Type' });
   assert.throws(() => R.trial([4], P.product + ' EVAL'), { op: '→', message: 'Too Few Arguments' });
 });
+test('numbers too big to hold are refused, and nothing is lost', () => {
+  assert.throws(() => R.parse('9E999'), { message: 'Overflow' });
+  const vm = R.create(); vm.stack = [R.entry(vm, R.num(1e200)), R.entry(vm, R.num(1e200))];
+  assert.throws(() => { for (const _ of R.run(vm, R.parse('×'))); }, { op: '×', message: 'Overflow' });
+  assert.equal(vm.stack.length, 2);
+});
 test('syntax, round trip, runaway program', () => {
   for (const s of Object.values(P).slice(0, 2)) assert.equal(R.format(R.parse(s)[0]), s);
   for (const s of ['«', '»', '« → »', '« → a b »']) assert.throws(() => R.parse(s), { message: 'Invalid Syntax' });
