@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyager key specimen</title>
+<style>
+/*{{CSS}}*/
+/* the page around the specimen; nothing below belongs to the component */
+body { margin: 0; padding: 32px 24px 56px; background: #2e2824; color: #e8e4d8; font: 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+main { max-width: 1060px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 56px 0 0; } p { margin: 0; max-width: 64ch; color: #c9c2b4; }
+.sizes, .kin { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 40px; margin-top: 40px; }
+.one { display: flex; align-items: flex-end; gap: 10px; padding-top: calc(var(--n) * 46px); }
+.one .vk { --vk-u: calc(var(--n) * 1px); flex: none; }
+.zones { position: relative; height: calc(var(--n) * 130px); width: 132px; font-size: 13px; line-height: 1.15; white-space: nowrap; }
+.zones span { position: absolute; left: 0; right: 0; transform: translateY(-50%); padding-left: 24px; }
+.zones span::before { content: ''; position: absolute; left: 0; top: 50%; width: 18px; border-top: 1px solid currentColor; }
+.z-f { top: -15%; color: #e9aa35; } .z-p { top: 40%; color: #ecebdb; } .z-g { top: 77%; color: #63b6e6; }
+.one[style*=":.5"] .z-f { top: -16%; } .one[style*=":.5"] .z-g { top: 80%; }
+.size { margin-top: 12px; font-size: 13px; color: #a9a294; }
+.kin .vk { --vk-u: .62px; } .kin figure { margin: 0; } .kin figcaption { font-size: 13px; color: #a9a294; margin-top: 10px; }
+code { font: 14px ui-monospace, Menlo, Consolas, monospace; color: #e8e4d8; }
+</style>
+</head>
+<body>
+<main>
+<h1>Voyager key</h1>
+<p>One key at three sizes. Only <code>--vk-u</code> changes between them. Press any key to see its travel.</p>
+<div class="sizes">
+<!--{{SIZES}}-->
+</div>
+<h2>Variants</h2>
+<div class="kin">
+<!--{{VARIANTS}}-->
+</div>
+</main>
+</body>
+</html>
